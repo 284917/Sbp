@@ -3,11 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Помощник для близких: прототип</title>
-<meta http-equiv="refresh" content="0; url=prototype/">
-<script>location.replace('prototype/' + location.search + location.hash);</script>
+<title>Помощник для близких в СберБанк Онлайн</title>
+<meta name="description" content="Студенческий проект по кейсу «Цифровой мост поколений»: голосовой помощник для пожилых клиентов и дела, которые настраивают их дети. Прототип, экономика, архитектура.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Помощник для близких">
+<meta property="og:title" content="Помощник для близких в СберБанк Онлайн">
+<meta property="og:description" content="Мама оплачивает квартиру голосом, дочь видит только, что операция прошла. Прототип, экономика и архитектура.">
+<meta property="og:url" content="https://poiu-gray.vercel.app/">
+<meta property="og:image" content="https://poiu-gray.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A8A3A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{--accent:#1A8A3A;--accent-dark:#13692C;--ink:#1C1C1E;--muted:#5F646B;--line:#DCDFE3;--page:#F6F7F8;--focus:#0B57D0}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--page);font-size:17px;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 56px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+  .tag{font-size:14px;color:var(--muted);margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+  .lead{font-size:19px;margin:0 0 28px;max-width:34em}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:32px 0 10px;font-weight:600}
+  p{margin:0 0 10px}
+  .quotes{margin:0;padding:0;list-style:none}
+  .quotes li{padding:10px 0 10px 14px;border-left:3px solid var(--line);margin-bottom:8px}
+  .quotes b{font-weight:600}
+  ul.plain{margin:0;padding-left:20px}
+  ul.plain li{margin-bottom:6px}
+  table{border-collapse:collapse;width:100%;max-width:520px;font-size:17px}
+  td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+  td.n{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums}
+  .note{font-size:15px;color:var(--muted);margin-top:10px;max-width:520px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-size:17px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.main:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn:hover{background:#EEF0F2}
+  .btn svg{width:20px;height:20px;flex:none}
+  a{color:var(--accent-dark)}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  figure{margin:0;position:sticky;top:32px}
+  figure img{width:100%;height:auto;display:block;border-radius:14px}
+  figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+  footer{max-width:1040px;margin:0 auto;padding:20px 24px 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:28px;padding-top:28px}
+    figure{position:static;max-width:420px}
+    h1{font-size:28px}
+    .lead{font-size:18px}
+    td.n{white-space:normal}
+  }
+</style>
 </head>
-<body style="font-family:Arial,sans-serif;padding:40px">
-  <p>Открываем прототип… Если не открылся, <a href="prototype/">нажмите сюда</a>.</p>
+<body>
+<main class="wrap">
+  <div>
+    <p class="tag">Кейс «Цифровой мост поколений», СберБанк Онлайн</p>
+    <h1>Помощник для близких</h1>
+    <p class="lead">Пожилой человек говорит, что нужно сделать, и помощник ведёт его по шагам. Взрослые дети заранее настраивают частые дела и узнают, что операция прошла, но не видят сумм и остатков.</p>
+
+    <h2>Проблема</h2>
+    <ul class="quotes">
+      <li><b>Респондент 1</b> начала открывать вклад в приложении, запуталась на середине и пошла в офис.</li>
+      <li><b>Респондент 2</b> пять недель помогал отцу перевести пенсию, а отец принял обычное списание за мошенников.</li>
+    </ul>
+
+    <h2>Решение</h2>
+    <ul class="plain">
+      <li>Голос и крупные кнопки. Перед подтверждением помощник медленно зачитывает платёж, деньги списываются только по отпечатку.</li>
+      <li>Дочь или сын создают дела: кому, сколько, по какой фразе. Мама говорит «оплати квартиру», и платёж уже заполнен.</li>
+      <li>Если дела нет, помощник проводит по обычным экранам и объясняет каждый шаг одной строкой. После двух непонятых фраз предлагает живого сотрудника.</li>
+      <li>Базовая часть бесплатная. Подписка «Забота о близких» за 129&nbsp;₽ в месяц оплачивается с карты ребёнка.</li>
+    </ul>
+
+    <h2>Экономика, базовый сценарий</h2>
+    <table>
+      <tr><td>Разработка&nbsp;MVP</td><td class="n">17,7 млн ₽</td></tr>
+      <tr><td>Окупаемость</td><td class="n">6-й месяц после запуска</td></tr>
+      <tr><td>NPV за&nbsp;3&nbsp;года</td><td class="n">445 млн ₽</td></tr>
+    </table>
+    <p class="note">В модели три сценария. В пессимистичном проект не окупается за 3 года, NPV около −116&nbsp;млн&nbsp;₽. Все допущения и источники есть в Excel.</p>
+
+    <div class="actions">
+      <a class="btn main" href="/prototype/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        Открыть прототип</a>
+      <a class="btn" href="/economics/economic-model.xlsx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        Скачать Excel</a>
+      <a class="btn" href="https://github.com/284917/Sbp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub</a>
+    </div>
+    <p class="note" style="margin-top:14px"><a href="/prototype/?tour">Запустить показ для защиты</a>: прототип сам проходит 12 шагов, можно ставить на паузу.</p>
+  </div>
+
+  <figure>
+    <img src="/preview.png" width="760" height="798" alt="Два телефона из прототипа: слева мама подтверждает оплату квартиры, справа дочь получает уведомление «Мама: квартплата оплачена» без суммы.">
+    <figcaption>Слева телефон мамы, справа телефон дочери. Всё, что делает один, сразу видно на телефоне другого.</figcaption>
+  </figure>
+</main>
+<footer>Учебный проект. Имена, суммы и организации в прототипе вымышлены. Не является продуктом ПАО Сбербанк.</footer>
 </body>
 </html>

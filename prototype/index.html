@@ -2,84 +2,113 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Помощник для близких: прототип для СберБанк Онлайн</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Прототип: помощник для близких в СберБанк Онлайн</title>
+<meta name="description" content="Кликабельный прототип: голосовой помощник для пожилых клиентов и дела, которые настраивают их дети. Два телефона рядом и режим показа.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Помощник для близких">
+<meta property="og:title" content="Прототип: помощник для близких в СберБанк Онлайн">
+<meta property="og:description" content="Мама оплачивает квартиру голосом, дочь получает уведомление без суммы. Кликабельный прототип по кейсу «Цифровой мост поколений».">
+<meta property="og:url" content="https://poiu-gray.vercel.app/prototype/">
+<meta property="og:image" content="https://poiu-gray.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A8A3A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root{
     --accent:#1A8A3A; --accent-dark:#13692C; --accent-soft:#EAF4EC;
     --ink:#1C1C1E; --muted:#6B7078; --line:#E2E4E8; --bg:#F4F5F7; --hint:#F2A900;
+    --page:#E9EBEE; --focus:#0B57D0; --z:1;
   }
+  body.hc{ --accent:#0E6B2A; --accent-dark:#0A5220; --accent-soft:#DDEFE1; --ink:#000; --muted:#33373D; --line:#8E949B; --bg:#FFFFFF; --hint:#E08A00; --page:#D9DCE0; }
+  body.hc .block,body.hc .tile,body.hc .field{border:1.5px solid #8E949B}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#E9EBEE;min-height:100vh}
+  html,body{margin:0}
+  body{font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--page);min-height:100vh}
   button{font-family:inherit;color:inherit}
   svg{display:block}
-  .wrap{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:32px 20px;flex-wrap:wrap}
+  :focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* left panel */
-  .panel{width:340px;padding:4px 0}
-  .panel h1{font-size:22px;line-height:1.25;margin:0 0 10px}
-  .panel p{color:#3F444B;font-size:15px;line-height:1.5;margin:0 0 18px}
-  .roles{display:flex;border:1px solid #C9CDD3;border-radius:10px;overflow:hidden;margin-bottom:22px}
-  .roles button{flex:1;border:0;background:#fff;padding:11px;font-size:14px;font-weight:600;cursor:pointer}
-  .roles button+button{border-left:1px solid #C9CDD3}
-  .roles button.on{background:var(--ink);color:#fff}
-  .panel h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+  /* ---------- page layout ---------- */
+  .layout{display:flex;gap:36px;justify-content:center;align-items:flex-start;padding:28px 20px 120px;flex-wrap:wrap}
+  .panel{width:300px;padding:2px 0}
+  .panel .home{font-size:14px;color:var(--accent-dark);text-decoration:none}
+  .panel h1{font-size:21px;line-height:1.25;margin:10px 0 8px}
+  .panel p{color:#3F444B;font-size:15px;line-height:1.5;margin:0 0 16px}
+  body.hc .panel p{color:#000}
+  .tourbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;background:var(--ink);color:#fff;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:20px}
+  .panel h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
   .demo{list-style:none;margin:0 0 20px;padding:0;counter-reset:d}
   .demo li{border-top:1px solid #D5D8DD}
   .demo li:last-child{border-bottom:1px solid #D5D8DD}
-  .demo button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 2px;font-size:15px;cursor:pointer;line-height:1.35}
+  .demo button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 2px;font-size:15px;cursor:pointer;line-height:1.35}
   .demo button::before{counter-increment:d;content:counter(d) ".";display:inline-block;width:22px;color:var(--muted)}
   .demo button:hover{color:var(--accent-dark)}
-  .opt{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0}
+  .opt{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;gap:12px}
   .opt input{width:18px;height:18px;accent-color:var(--accent)}
-  .fine{font-size:13px;color:var(--muted);line-height:1.5;margin-top:16px}
+  .sizes{display:flex;border:1px solid #C9CDD3;border-radius:8px;overflow:hidden}
+  .sizes button{border:0;background:#fff;padding:6px 11px;cursor:pointer;font-weight:600}
+  .sizes button+button{border-left:1px solid #C9CDD3}
+  .sizes button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .fine{font-size:13px;color:var(--muted);line-height:1.5;margin-top:14px}
+  .closepanel{display:none}
 
-  /* phone */
-  .phone{width:390px;height:812px;background:#1B1B1D;border-radius:46px;padding:11px;position:relative}
-  .screen{width:100%;height:100%;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column}
-  .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:14px;font-weight:600;flex:none}
-  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:#1B1B1D;border-radius:16px;z-index:50}
-  .view{flex:1;overflow-y:auto;padding:2px 16px 112px;position:relative}
-  .hh .view{padding-bottom:300px}
-  .top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
-  .back{width:36px;height:36px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:-8px}
-  h3{font-size:24px;line-height:1.2;margin:0}
+  .phones{display:flex;gap:28px;align-items:flex-start}
+  .device .cap{font-size:14px;font-weight:600;margin:0 0 8px 6px;display:flex;align-items:center;gap:8px}
+  .device .cap span{font-weight:400;color:var(--muted)}
+
+  /* ---------- phone ---------- */
+  .phone{width:360px;height:760px;background:#1B1B1D;border-radius:44px;padding:10px;position:relative}
+  .screen{width:100%;height:100%;background:var(--bg);border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .status{height:42px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;flex:none}
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#1B1B1D;border-radius:14px;z-index:50}
+  .view{flex:1;overflow-y:auto;padding:2px 14px 104px;position:relative;zoom:var(--z)}
+  .screen.hh .view{padding-bottom:300px}
+  .top{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
+  .back{width:36px;height:36px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:-8px;border-radius:8px}
+  h3{font-size:23px;line-height:1.2;margin:0}
   .muted{color:var(--muted)}
-  .block{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}
-  .sum{font-size:28px;font-weight:700;letter-spacing:-.01em}
+  .block{background:#fff;border-radius:14px;padding:13px 15px;margin-bottom:10px}
+  .sum{font-size:27px;font-weight:700;letter-spacing:-.01em}
   .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
   .row:last-child{border-bottom:0}
   .row span:first-child{color:var(--muted)}
   .row b{text-align:right}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:600;cursor:pointer;margin-top:10px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:600;cursor:pointer;margin-top:10px}
   .btn.main{background:var(--accent);color:#fff}
   .btn.main:hover{background:var(--accent-dark)}
   .btn.plain{background:#fff;border:1px solid var(--line)}
   .btn.link{background:transparent;color:var(--accent-dark);padding:12px}
-  .section{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}
+  .section{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 10px}
   .section b{font-size:19px}
   .section small{font-size:13px;color:var(--muted)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .tile{background:#fff;border-radius:14px;padding:14px;min-height:112px;cursor:pointer;border:1.5px solid transparent;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+  .tile{background:#fff;border-radius:14px;padding:13px;min-height:108px;cursor:pointer;border:1.5px solid transparent;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
   .tile:hover{border-color:var(--accent)}
-  .tile .ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center}
-  .tile b{font-size:17px;line-height:1.2;display:block}
+  .tile .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center}
+  .tile b{font-size:16.5px;line-height:1.2;display:block}
   .tile small{font-size:13px;color:var(--muted)}
-  .speak{position:absolute;bottom:20px;left:16px;right:16px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:600;cursor:pointer;z-index:30}
-  .list .it{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:17px}
+  .speak{position:absolute;bottom:18px;left:14px;right:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:600;cursor:pointer;z-index:30}
+  .list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .list .it[role="button"]{cursor:pointer}
   .list .it:last-child{border-bottom:0}
-  .list .it .ic{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;flex:none}
+  .list .it .ic{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;flex:none}
   .list .it .tag{margin-left:auto;font-size:13px;color:var(--muted)}
-  .field{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);cursor:pointer;font-size:18px}
+  .field{background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;border:1.5px solid var(--line);cursor:pointer;font-size:18px}
   .field small{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
   .hint{outline:3px solid var(--hint);outline-offset:2px;animation:attn 1s ease-out 2}
   @keyframes attn{0%{outline-offset:8px}100%{outline-offset:2px}}
   .note{font-size:14px;color:var(--muted);line-height:1.45;margin:8px 2px}
   .ok-line{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#3F444B;line-height:1.4;margin:10px 2px}
+  body.hc .ok-line{color:#000}
   .ok-line svg{flex:none;color:var(--accent);margin-top:1px}
 
   /* helper */
-  .helper{position:absolute;left:10px;right:10px;bottom:90px;background:#fff;border-radius:16px;padding:14px;z-index:40;display:none;border:1.5px solid var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .helper{position:absolute;left:10px;right:10px;bottom:86px;background:#fff;border-radius:16px;padding:13px;z-index:40;display:none;border:1.5px solid var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.12);zoom:var(--z)}
   .helper.show{display:block}
   .helper .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--accent-dark)}
   .helper .hd .talk{font-weight:400;color:var(--muted);display:none}
@@ -89,50 +118,110 @@
   .helper .acts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:600;cursor:pointer}
   .helper .acts button.p{background:var(--accent);border-color:var(--accent);color:#fff}
 
-  /* listening */
-  .overlay{position:absolute;inset:0;background:rgba(20,22,25,.6);z-index:60;display:none;align-items:flex-end;padding:12px}
+  /* listening sheet */
+  .overlay{position:absolute;inset:0;background:rgba(20,22,25,.6);z-index:60;display:none;align-items:flex-end;padding:10px}
   .overlay.show{display:flex}
-  .sheet{background:#fff;border-radius:20px;width:100%;padding:22px 18px 10px;text-align:center}
-  .mic{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;margin:4px auto 12px;display:flex;align-items:center;justify-content:center;animation:breathe 1.6s ease-in-out infinite}
+  .sheet{background:#fff;border-radius:20px;width:100%;padding:20px 16px 8px;text-align:center;zoom:var(--z)}
+  .mic{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;margin:4px auto 12px;display:flex;align-items:center;justify-content:center;animation:breathe 1.6s ease-in-out infinite}
   @keyframes breathe{50%{transform:scale(1.06)}}
-  .heard{font-size:22px;font-weight:700;min-height:30px;margin:4px 0 10px}
+  .heard{font-size:21px;font-weight:700;min-height:30px;margin:4px 0 10px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
   .chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer}
   .chip:hover{border-color:var(--accent)}
   .center{text-align:center}
-  .bigicon{width:88px;height:88px;border-radius:50%;margin:28px auto 16px;display:flex;align-items:center;justify-content:center}
+  .bigicon{width:84px;height:84px;border-radius:50%;margin:26px auto 16px;display:flex;align-items:center;justify-content:center}
   .bigicon.fp{border:3px solid var(--accent);color:var(--accent)}
   .bigicon.done{background:var(--accent);color:#fff}
-  .toast{position:absolute;top:50px;left:12px;right:12px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;z-index:70;display:none;line-height:1.4}
+  .toast{position:absolute;bottom:90px;left:12px;right:12px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;z-index:70;display:none;line-height:1.4}
   .toast.show{display:block}
+  /* push banner */
+  .push{position:absolute;top:44px;left:8px;right:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;z-index:80;display:none;box-shadow:0 8px 24px rgba(0,0,0,.16);cursor:pointer}
+  .push.show{display:flex;gap:10px;align-items:flex-start;animation:drop .3s ease-out}
+  @keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+  .push .pi{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .push .pt{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  .push .pb{font-size:15px;line-height:1.3;margin-top:1px}
   .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 14px;background:#fff}
   .seg button{flex:1;border:0;background:transparent;padding:11px 4px;font-size:14px;font-weight:600;cursor:pointer}
   .seg button+button{border-left:1px solid var(--line)}
   .seg button.on{background:var(--accent-soft);color:var(--accent-dark)}
-  .label{font-size:14px;color:var(--muted);margin:0 2px 6px}
-  input.inp{width:100%;font-size:17px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;background:#fff}
+  .label{display:block;font-size:14px;color:var(--muted);margin:0 2px 6px}
+  input.inp{width:100%;font-size:17px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;background:#fff;color:var(--ink)}
   input.inp:focus{outline:none;border-color:var(--accent)}
   .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-  .keys button{border:0;background:#fff;border-radius:10px;padding:15px;font-size:22px;font-weight:600;cursor:pointer}
+  .keys button{border:0;background:#fff;border-radius:10px;padding:14px;font-size:22px;font-weight:600;cursor:pointer}
   .profit{background:var(--accent-soft);border-radius:12px;padding:12px 14px}
   table.cmp{width:100%;border-collapse:collapse;font-size:14px}
   table.cmp td,table.cmp th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   table.cmp th{color:var(--muted);font-weight:600}
-  table.cmp td+td,table.cmp th+th{text-align:center;width:76px}
-  .child .view{font-size:15px}
-  @media (max-width:820px){.panel{width:100%;max-width:390px}}
+  table.cmp td+td,table.cmp th+th{text-align:center;width:72px}
+
+  /* ---------- tour bar ---------- */
+  .tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(780px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;display:none;align-items:center;gap:14px;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .tour.show{display:flex}
+  .tour .st{font-size:13px;opacity:.7;white-space:nowrap}
+  .tour .tt{flex:1;font-size:16px;line-height:1.35}
+  .tour .tc{display:flex;gap:6px}
+  .tour .tc button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:8px 11px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .tour .tc button.p{background:#fff;color:var(--ink);border-color:#fff}
+  .device.focus .phone{box-shadow:0 0 0 4px var(--hint)}
+
+  /* ---------- mobile top bar ---------- */
+  .mbar{display:none}
+
+  @media (max-width:1180px){ .panel{width:100%;max-width:748px} .layout{gap:20px} }
+  @media (max-width:780px){
+    body{background:var(--bg)}
+    .mbar{display:flex;position:sticky;top:0;z-index:150;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;gap:8px;align-items:center;padding-top:max(8px,env(safe-area-inset-top))}
+    .mbar .tabs{flex:1;display:flex;border:1px solid #C9CDD3;border-radius:10px;overflow:hidden}
+    .mbar .tabs button{flex:1;border:0;background:#fff;padding:9px 6px;font-size:15px;font-weight:600;cursor:pointer;position:relative}
+    .mbar .tabs button+button{border-left:1px solid #C9CDD3}
+    .mbar .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+    .mbar .tabs .dot{display:none;position:absolute;top:7px;right:12px;width:8px;height:8px;border-radius:50%;background:#E5484D}
+    .mbar .tabs .dot.on{display:block}
+    .mbar .menu{border:1px solid #C9CDD3;background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;cursor:pointer}
+    .layout{display:block;padding:0}
+    .panel{position:fixed;inset:0;z-index:300;background:#fff;padding:18px 18px 40px;overflow-y:auto;max-width:none;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+    .panel.open{transform:none;visibility:visible}
+    .closepanel{display:block;position:absolute;top:12px;right:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:14px;cursor:pointer}
+    .phones{display:block}
+    .device{display:none}
+    .device.active{display:block}
+    .device .cap{display:none}
+    .phone{width:100%;height:calc(100dvh - 58px);border-radius:0;padding:0;background:none}
+    body.touring .phone{height:calc(100dvh - 58px - 112px)}
+    .screen{border-radius:0}
+    .notch,.status{display:none}
+    .view{padding-top:12px}
+    .push{top:8px}
+    .device.focus .phone{box-shadow:none}
+    .tour{bottom:0;left:0;right:0;transform:none;width:100%;border-radius:0;flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+    .tour .tt{flex-basis:100%;order:2;font-size:15px}
+    .tour .st{order:1;flex:1}
+    .tour .tc{order:1}
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <aside class="panel">
+<a class="sr" href="#phones">Перейти к прототипу</a>
+
+<div class="mbar">
+  <div class="tabs" role="tablist" aria-label="Чей телефон показать">
+    <button role="tab" id="tabParent" aria-selected="true" data-who="parent">Мама<span class="dot" id="dotParent"></span></button>
+    <button role="tab" id="tabChild" aria-selected="false" data-who="child">Дочь<span class="dot" id="dotChild"></span></button>
+  </div>
+  <button class="menu" id="menuBtn" aria-controls="panel" aria-expanded="false">Сценарии</button>
+</div>
+
+<div class="layout">
+  <aside class="panel" id="panel" aria-label="Сценарии и настройки">
+    <button class="closepanel" id="closePanel">Закрыть</button>
+    <a class="home" href="/">О проекте</a>
     <h1>Помощник для близких в СберБанк Онлайн</h1>
-    <p>Прототип для кейса «Цифровой мост поколений». Помощник подсказывает пожилому человеку прямо в операции, а дети заранее настраивают ему частые платежи и переводы.</p>
-    <div class="roles" id="roleSeg">
-      <button class="on" data-role="parent">Мама, 71 год</button>
-      <button data-role="child">Дочь</button>
-    </div>
-    <h2>Что показать</h2>
+    <p>Слева телефон мамы, справа телефон дочери. Всё, что делает один, сразу видно на телефоне другого.</p>
+    <button class="tourbtn" id="tourBtn">Показ для защиты</button>
+    <h2>Или по шагам</h2>
     <ol class="demo">
       <li><button data-demo="voice">Оплата квартиры голосом</button></li>
       <li><button data-demo="stall">Подсказка, если человек застрял в переводе</button></li>
@@ -141,30 +230,44 @@
       <li><button data-demo="child">Дочь настраивает новое дело</button></li>
       <li><button data-demo="plan">Подписка «Забота о близких»</button></li>
     </ol>
+    <h2>Настройки</h2>
+    <div class="opt"><span id="sizeLbl">Размер текста</span>
+      <div class="sizes" role="group" aria-labelledby="sizeLbl">
+        <button data-z="1" aria-pressed="true" aria-label="Обычный">A</button>
+        <button data-z="1.15" aria-pressed="false" aria-label="Крупный" style="font-size:17px">A</button>
+        <button data-z="1.3" aria-pressed="false" aria-label="Очень крупный" style="font-size:20px">A</button>
+      </div>
+    </div>
+    <label class="opt"><span>Высокий контраст</span><input type="checkbox" id="hcSw"></label>
     <label class="opt"><span>Озвучивать помощника</span><input type="checkbox" id="ttsSw" checked></label>
     <label class="opt"><span>Говорить в микрофон (Chrome)</span><input type="checkbox" id="micSw"></label>
-    <div class="fine">Жёлтой рамкой помощник показывает, куда нажать. Все имена, суммы и организации вымышлены.</div>
+    <div class="fine">Жёлтой рамкой помощник показывает, куда нажать. Все имена, суммы и организации вымышлены. Прототипом можно пользоваться с клавиатуры: Tab, Enter, Esc.</div>
   </aside>
 
-  <div class="phone">
-    <div class="notch"></div>
-    <div class="screen" id="screen">
-      <div class="status"><span id="clock">9:41</span><span id="sbar"></span></div>
-      <div class="view" id="view"></div>
-      <div class="helper" id="helper">
-        <div class="hd"><span id="hIcon"></span>Помощник <span class="talk">говорит</span></div>
-        <div class="tx" id="htx"></div>
-        <div class="acts" id="hacts"></div>
-      </div>
-      <button class="speak" id="micBtn"></button>
-      <div class="overlay" id="ov"><div class="sheet" id="ovSheet"></div></div>
-      <div class="toast" id="toast"></div>
-    </div>
+  <main class="phones" id="phones">
+    <section class="device active" data-who="parent" aria-label="Телефон мамы">
+      <div class="cap">Мама <span>Галина Петровна, 71 год</span></div>
+      <div class="phone"></div>
+    </section>
+    <section class="device" data-who="child" aria-label="Телефон дочери">
+      <div class="cap">Дочь <span>Ольга, 45 лет</span></div>
+      <div class="phone"></div>
+    </section>
+  </main>
+</div>
+
+<div class="tour" id="tour" role="region" aria-label="Показ для защиты" aria-live="polite">
+  <div class="st" id="tourStep"></div>
+  <div class="tt" id="tourText"></div>
+  <div class="tc">
+    <button id="tourPause">Пауза</button>
+    <button id="tourNext" class="p">Дальше</button>
+    <button id="tourStop">Закончить</button>
   </div>
 </div>
 
 <script>
-/* ---------- icons: one stroke set, drawn for this prototype ---------- */
+/* ---------- icons ---------- */
 const P = {
   home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
   boy:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
@@ -180,32 +283,62 @@ const P = {
   globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/>',
   agent:'<circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.7-3.3 3.3-5 6.5-5s5.8 1.7 6.5 5"/><path d="M6 9a6 6 0 0 1 12 0"/><path d="M18 9v2"/>',
   check:'<path d="m5.5 12.5 4 4 9-9.5"/>',
-  shield:'<path d="M12 3.5 5.5 6v5.5c0 4 2.8 7.3 6.5 9 3.7-1.7 6.5-5 6.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
   plus:'<path d="M12 5.5v13M5.5 12h13"/>',
   finger:'<path d="M8 10.5a4 4 0 0 1 8 0v3"/><path d="M12 10.5v4.5c0 2 .8 3.6 2 5"/><path d="M5.5 13v-2.5a6.5 6.5 0 0 1 12.2-3.1"/><path d="M8.5 20c-1.4-1.5-2.3-3.6-2.5-6"/><path d="M16 16.5c.1 1 .3 2 .7 2.9"/>',
-  speaker:'<path d="M5 9.5h3l4-3.5v12l-4-3.5H5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>'
+  speaker:'<path d="M5 9.5h3l4-3.5v12l-4-3.5H5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>',
+  play:'<path d="M8 5.5v13l10-6.5z"/>',
+  bell:'<path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 1.5H5z"/><path d="M10 20.5h4"/>'
 };
-function ic(name, size=22, sw=1.8){ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${P[name]}</svg>`; }
+function ic(name, size=22, sw=1.8){ return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${P[name]}</svg>`; }
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function rub(n){ return n.toLocaleString('ru-RU')+' ₽'; }
+const backBtn = to => `<button class="back" onclick="go('${to}')" aria-label="Назад">${ic('back',24,2)}</button>`;
+const nowHM = () => { const d=new Date(); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); };
+
+/* ---------- phones ---------- */
+function buildPhone(who){
+  const host = document.querySelector(`.device[data-who="${who}"] .phone`);
+  host.innerHTML = `<div class="notch"></div>
+    <div class="screen">
+      <div class="status"><span class="clk">9:41</span><span>LTE 87%</span></div>
+      <div class="view"></div>
+      ${who==='parent' ? `<div class="helper" role="dialog" aria-label="Помощник"><div class="hd">${ic('speaker',18)}Помощник <span class="talk">говорит</span></div><div class="tx" aria-live="polite"></div><div class="acts"></div></div>
+      <button class="speak">${ic('mic',22)}Скажите, что сделать</button>
+      <div class="overlay"><div class="sheet" role="dialog" aria-label="Голосовой ввод"></div></div>` : ''}
+      <div class="push" role="status" aria-live="polite"></div>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </div>`;
+  const s = host.querySelector('.screen');
+  const ph = { who, screen:s, view:s.querySelector('.view'), helper:s.querySelector('.helper'),
+    htx:s.querySelector('.helper .tx'), hacts:s.querySelector('.helper .acts'), mic:s.querySelector('.speak'),
+    ov:s.querySelector('.overlay'), sheet:s.querySelector('.sheet'), push:s.querySelector('.push'), toastEl:s.querySelector('.toast'),
+    q: sel => s.querySelector(sel), current:null };
+  new MutationObserver(()=>enhance(ph)).observe(ph.view,{childList:true,subtree:true});
+  return ph;
+}
+function enhance(ph){
+  ph.view.querySelectorAll('.list .it[onclick], .list .it[data-n], .field').forEach(e=>{ if(!e.hasAttribute('role')){ e.setAttribute('role','button'); e.tabIndex=0; } });
+}
+const PP = buildPhone('parent'), PC = buildPhone('child');
+PP.mic.onclick = () => openListen();
 
 /* ---------- state ---------- */
-const S = {
-  role:'parent', tts:true, realMic:false,
-  scenarios:[
-    {id:'flat',  icon:'home',  nm:'Оплатить квартиру',      phrase:'оплати квартиру', type:'zhku', to:'УК «Новый дом»', acc:'•••• 4417', amount:'по квитанции', sum:4520},
-    {id:'grand', icon:'boy',   nm:'Перевести внуку Кириллу', phrase:'переведи внуку',  type:'transfer', to:'Кирилл К.', amount:'1 000 ₽', sum:1000},
-    {id:'phone', icon:'phone', nm:'Пополнить телефон',       phrase:'пополни телефон', type:'phone', to:'+7 ••• ••• 12 40', amount:'500 ₽', sum:500},
-  ],
-  pending:null,
-  feed:[{t:'Вчера, 18:20', tx:'Перевод внуку выполнен'}],
-  requests:[], misunderstand:0, stallTimer:null,
-};
-const $ = s => document.querySelector(s);
-const view = $('#view');
-$('#hIcon').innerHTML = ic('speaker', 18);
-$('#micBtn').innerHTML = ic('mic', 22) + 'Скажите, что сделать';
-$('#sbar').textContent = 'LTE  87%';
+let S = null;
+function freshState(){
+  return {
+    tts: S ? S.tts : true, realMic: S ? S.realMic : false,
+    scenarios:[
+      {id:'flat',  icon:'home',  nm:'Оплатить квартиру',      phrase:'оплати квартиру', type:'zhku', to:'УК «Новый дом»', acc:'•••• 4417', amount:'по квитанции', sum:4520},
+      {id:'grand', icon:'boy',   nm:'Перевести внуку Кириллу', phrase:'переведи внуку',  type:'transfer', to:'Кирилл К.', amount:'1 000 ₽', sum:1000},
+      {id:'phone', icon:'phone', nm:'Пополнить телефон',       phrase:'пополни телефон', type:'phone', to:'+7 ••• ••• 12 40', amount:'500 ₽', sum:500},
+    ],
+    pending:null, feed:[{t:'Вчера, 18:20', tx:'Мама: перевод внуку выполнен'}], requests:[], misunderstand:0, stallTimer:null,
+  };
+}
+S = freshState();
 
-/* ---------- speech ---------- */
+/* ---------- speech & helper (mom's phone only) ---------- */
 function say(text){
   if(!S.tts || !('speechSynthesis' in window)) return;
   try{
@@ -214,47 +347,55 @@ function say(text){
     u.lang='ru-RU'; u.rate=0.85;
     const ru = speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith('ru'));
     if(ru) u.voice=ru;
-    $('#helper').classList.add('talking');
-    u.onend=()=>$('#helper').classList.remove('talking');
+    PP.helper.classList.add('talking'); u.onend=()=>PP.helper.classList.remove('talking');
     speechSynthesis.speak(u);
   }catch(e){}
 }
 function helper(text, actions=[], speak=true){
-  $('#htx').innerHTML = text;
-  const a=$('#hacts'); a.innerHTML='';
-  actions.forEach(([label, fn, primary])=>{ const b=document.createElement('button'); b.textContent=label; if(primary) b.className='p'; b.onclick=fn; a.appendChild(b); });
-  a.style.display = actions.length ? 'flex' : 'none';
-  $('#helper').classList.add('show'); $('#screen').classList.add('hh');
-  setTimeout(()=>{ const h=view.querySelector('.hint'); if(h) view.scrollTop=Math.max(0,h.offsetTop-view.clientHeight/2+h.offsetHeight/2); },60);
+  PP.htx.innerHTML = text; PP.hacts.innerHTML='';
+  actions.forEach(([label, fn, primary])=>{ const b=document.createElement('button'); b.textContent=label; if(primary) b.className='p'; b.onclick=fn; PP.hacts.appendChild(b); });
+  PP.hacts.style.display = actions.length ? 'flex' : 'none';
+  PP.helper.classList.add('show'); PP.screen.classList.add('hh');
+  setTimeout(()=>{ const h=PP.view.querySelector('.hint'); if(h) PP.view.scrollTop=Math.max(0,h.offsetTop-PP.view.clientHeight/2+h.offsetHeight/2); },60);
   if(speak) say(text);
 }
-function hideHelper(){ $('#helper').classList.remove('show','talking'); $('#screen').classList.remove('hh'); if('speechSynthesis' in window) speechSynthesis.cancel(); }
-function toast(t, ms=2800){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),ms); }
+function hideHelper(){ PP.helper.classList.remove('show','talking'); PP.screen.classList.remove('hh'); if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function toast(ph, t, ms=2800){ const el=ph.toastEl; el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),ms); }
 function clearStall(){ clearTimeout(S.stallTimer); S.stallTimer=null; }
-function rub(n){ return n.toLocaleString('ru-RU')+' ₽'; }
-const backBtn = to => `<button class="back" onclick="go('${to}')" aria-label="Назад">${ic('back',24,2)}</button>`;
+
+/* push to the other phone */
+function push(ph, text, open){
+  const el = ph.push;
+  el.innerHTML = `<div class="pi">${ic('bell',18,2)}</div><div style="flex:1"><div class="pt"><span>СберБанк Онлайн</span><span>${nowHM()}</span></div><div class="pb">${text}</div></div>`;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  el.onclick = () => { el.classList.remove('show'); if(open) go(open); };
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 5500);
+  markTab(ph.who);
+}
+function notifyChild(text){ S.feed.unshift({t:'Сегодня, '+nowHM(), tx:text}); if(PC.current==='cHome') go('cHome'); push(PC, text, 'cHome'); }
+function notifyParent(text){ if(PP.current==='pHome') go('pHome'); push(PP, text, 'pHome'); }
 
 /* ---------- router ---------- */
 function go(screen, arg){
-  clearStall(); hideHelper(); $('#ov').classList.remove('show');
-  $('#screen').classList.toggle('child', S.role==='child');
-  $('#micBtn').style.display = (S.role==='parent' && ['pHome','pAll'].includes(screen)) ? 'flex' : 'none';
-  (SCREENS[screen]||SCREENS.pHome)(arg);
-  view.scrollTop=0;
+  const ph = screen[0]==='p' ? PP : PC;
+  if(ph===PP){ clearStall(); hideHelper(); PP.ov.classList.remove('show'); PP.mic.style.display = ['pHome','pAll'].includes(screen) ? 'flex' : 'none'; }
+  ph.current = screen;
+  SCREENS[screen](ph, arg);
+  ph.view.scrollTop = 0;
 }
 
 const SCREENS = {
-/* ===== parent ===== */
-pHome(){
+/* ===== mom ===== */
+pHome(ph){
   const pend = S.pending ? `
     <div class="block" style="border:1.5px solid var(--hint)">
       <div class="muted" style="font-size:14px">Ольга добавила дело</div>
       <div style="font-size:19px;font-weight:700;margin:6px 0 4px">${S.pending.nm}</div>
       <div class="muted">Скажите «${S.pending.phrase}», и я подготовлю платёж. Подтверждать будете вы.</div>
-      <button class="btn main" onclick="approve(true)">Разрешить</button>
+      <button class="btn main" id="approveBtn" onclick="approve(true)">Разрешить</button>
       <button class="btn link" onclick="approve(false)">Не нужно</button>
     </div>` : '';
-  view.innerHTML = `
+  ph.view.innerHTML = `
     <div class="top"><h3>Добрый день,<br>Галина Петровна</h3></div>
     <div class="block"><div class="muted">Пенсионная карта •• 4821</div><div class="sum" style="margin-top:2px">48 210 ₽</div>
       <div class="muted" style="margin-top:4px">Пенсия придёт 13 декабря</div></div>
@@ -265,95 +406,95 @@ pHome(){
       <button class="tile" onclick="go('pAll')"><span class="ic">${ic('menu')}</span><span><b>Все операции</b><small>переводы, вклады</small></span></button>
     </div>`;
 },
-pAll(){
-  view.innerHTML = `
+pAll(ph){
+  ph.view.innerHTML = `
     <div class="top">${backBtn('pHome')}<h3>Все операции</h3></div>
     <div class="block list">
       <div class="it" onclick="go('pTransfer')"><span class="ic">${ic('arrow',20)}</span>Перевод человеку</div>
       <div class="it" onclick="go('pDeposit')"><span class="ic">${ic('coins',20)}</span>Открыть вклад</div>
-      <div class="it" onclick="toast('В прототипе этого раздела нет')"><span class="ic">${ic('bill',20)}</span>Платежи и ЖКУ</div>
-      <div class="it" onclick="toast('В прототипе этого раздела нет')"><span class="ic">${ic('clock',20)}</span>История операций</div>
+      <div class="it" onclick="toast(PP,'В прототипе этого раздела нет')"><span class="ic">${ic('bill',20)}</span>Платежи и ЖКУ</div>
+      <div class="it" onclick="toast(PP,'В прототипе этого раздела нет')"><span class="ic">${ic('clock',20)}</span>История операций</div>
     </div>`;
 },
-pConfirm(id){
+pConfirm(ph, id){
   const s=S.scenarios.find(x=>x.id===id)||S.scenarios[0], z=s.type==='zhku';
-  view.innerHTML = `
+  ph.view.innerHTML = `
     <div class="top">${backBtn('pHome')}<h3>${s.nm}</h3></div>
     <div class="block">
       <div class="row"><span>Кому</span><b>${s.to}</b></div>
       ${z?`<div class="row"><span>Лицевой счёт</span><b>${s.acc}</b></div><div class="row"><span>Адрес</span><b>ул. Садовая, 12, кв. 34</b></div><div class="row"><span>Период</span><b>ноябрь</b></div>`:''}
-      <div class="row"><span>Сумма</span><b class="sum" style="font-size:24px">${rub(s.sum)}</b></div>
+      <div class="row"><span>Сумма</span><b class="sum" style="font-size:23px">${rub(s.sum)}</b></div>
       <div class="row"><span>Комиссия</span><b>0 ₽</b></div>
     </div>
     ${z?`<div class="ok-line">${ic('check',18,2.2)}Адрес совпадает с квитанцией, получатель тот же, что в прошлом месяце</div>`:''}
     <button class="btn main" id="bioBtn" onclick="go('pBio','${s.id}')">${ic('finger',22)}Подтвердить отпечатком</button>
     <button class="btn plain" onclick="sayConfirm('${s.id}')">Прочитать ещё раз</button>
     <button class="btn link" onclick="go('pHome')">Отмена</button>`;
-  setTimeout(()=>{ $('#bioBtn').classList.add('hint'); sayConfirm(s.id); },300);
+  setTimeout(()=>{ const b=ph.q('#bioBtn'); if(b && PP.current==='pConfirm'){ b.classList.add('hint'); sayConfirm(s.id); } },300);
 },
-pBio(id){
-  view.innerHTML = `<div class="center" style="padding-top:70px">
+pBio(ph, id){
+  ph.view.innerHTML = `<div class="center" style="padding-top:64px">
     <div style="font-size:20px;font-weight:700">Приложите палец</div>
-    <div class="bigicon fp">${ic('finger',48,1.6)}</div>
-    <div class="muted" style="padding:0 20px">Деньги списываются только после отпечатка или кода на экране. Голосом их не списать.</div></div>`;
-  setTimeout(()=>go('pDone',id),1600);
+    <div class="bigicon fp">${ic('finger',46,1.6)}</div>
+    <div class="muted" style="padding:0 18px">Деньги списываются только после отпечатка или кода на экране. Голосом их не списать.</div></div>`;
+  setTimeout(()=>{ if(PP.current==='pBio') go('pDone',id); },1600);
 },
-pDone(id){
+pDone(ph, id){
   const s=S.scenarios.find(x=>x.id===id)||{nm:'Операция'};
   const short={flat:'Квартплата оплачена',grand:'Перевод внуку выполнен',phone:'Телефон пополнен',net:'Интернет оплачен'}[id]||(s.nm+': готово');
-  S.feed.unshift({t:'Сегодня, '+new Date().toTimeString().slice(0,5), tx:short});
-  view.innerHTML = `<div class="center"><div class="bigicon done">${ic('check',44,2.4)}</div>
+  ph.view.innerHTML = `<div class="center"><div class="bigicon done">${ic('check',42,2.4)}</div>
     <h3>${short}</h3><div class="muted" style="margin:8px 0 18px">Чек сохранён в истории операций</div></div>
     <div class="block"><div class="row"><span>Ольге отправлено</span><b>«${short}»</b></div></div>
     <div class="note">Ольга узнаёт только, что операция прошла. Сумму и остаток она не видит.</div>
     <button class="btn main" onclick="go('pHome')">На главную</button>`;
   say(short+'. Ольге я отправил уведомление без суммы.');
+  setTimeout(()=>notifyChild('Мама: '+short.toLowerCase()), 900);
 },
-pTransfer(){
+pTransfer(ph){
   const st={step:0};
-  view.innerHTML = `
+  ph.view.innerHTML = `
     <div class="top">${backBtn('pAll')}<h3>Перевод</h3></div>
     <div class="field" id="fTo"><small>Кому</small><span id="toVal" class="muted">Выберите получателя</span></div>
     <div class="field" id="fSum"><small>Сумма</small><span id="sumVal" class="muted">0 ₽</span></div>
-    <div class="field"><small>Сообщение</small><span class="muted">можно не заполнять</span></div>
+    <div class="field" id="fMsg"><small>Сообщение</small><span class="muted">можно не заполнять</span></div>
     <div id="pick"></div>
     <button class="btn main" id="goBtn" style="opacity:.45">Продолжить</button>
-    <div class="note center">Для демонстрации подождите 4 секунды, ничего не нажимая</div>`;
-  let sum=''; const fTo=$('#fTo'), fSum=$('#fSum'), goBtn=$('#goBtn');
+    <div class="note center">Подождите 4 секунды, ничего не нажимая, и помощник предложит помочь</div>`;
+  let sum=''; const fTo=ph.q('#fTo'), fSum=ph.q('#fSum'), goBtn=ph.q('#goBtn');
   fTo.onclick=()=>{
     hideHelper(); fTo.classList.remove('hint');
-    $('#pick').innerHTML=`<div class="block list">
+    ph.q('#pick').innerHTML=`<div class="block list">
       <div class="it" data-n="Кирилл К."><span class="ic">${ic('boy',20)}</span>Кирилл К.<span class="tag">внук</span></div>
       <div class="it" data-n="Ольга К."><span class="ic">${ic('woman',20)}</span>Ольга К.<span class="tag">дочь</span></div></div>`;
-    document.querySelectorAll('#pick .it').forEach(it=>it.onclick=()=>{
-      $('#toVal').textContent=it.dataset.n; $('#toVal').classList.remove('muted'); $('#pick').innerHTML='';
+    ph.view.querySelectorAll('#pick .it').forEach(it=>it.onclick=()=>{
+      const v=ph.q('#toVal'); v.textContent=it.dataset.n; v.classList.remove('muted'); ph.q('#pick').innerHTML='';
       st.step=1; armStall();
       if(st.guided){ fSum.classList.add('hint'); helper('Теперь нажмите на поле «Сумма» и наберите, сколько перевести.'); }
     });
   };
   fSum.onclick=()=>{
     hideHelper(); fSum.classList.remove('hint');
-    $('#pick').innerHTML=`<div class="keys">${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
-    document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{
-      const k=b.dataset.k;
+    ph.q('#pick').innerHTML=`<div class="keys">${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k=>`<button data-k="${k}" aria-label="${k==='C'?'Стереть':k==='OK'?'Готово':k}">${k}</button>`).join('')}</div>`;
+    ph.view.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.k, sv=ph.q('#sumVal');
       if(k==='C') sum=sum.slice(0,-1);
-      else if(k==='OK'){ $('#pick').innerHTML=''; if(sum){ st.step=2; goBtn.style.opacity=1; if(st.guided){ goBtn.classList.add('hint'); helper(`Получатель ${$('#toVal').textContent}, сумма ${rub(+sum)}. Нажмите зелёную кнопку «Продолжить».`);} } return; }
+      else if(k==='OK'){ ph.q('#pick').innerHTML=''; if(sum){ st.step=2; goBtn.style.opacity=1; if(st.guided){ goBtn.classList.add('hint'); helper(`Получатель ${ph.q('#toVal').textContent}, сумма ${rub(+sum)}. Нажмите зелёную кнопку «Продолжить».`);} } return; }
       else if(sum.length<6) sum+=k;
-      $('#sumVal').textContent=sum?rub(+sum):'0 ₽'; $('#sumVal').classList.remove('muted');
+      sv.textContent=sum?rub(+sum):'0 ₽'; sv.classList.remove('muted');
     });
   };
   goBtn.onclick=()=>{
-    if(st.step<2){ toast('Сначала выберите получателя и сумму'); return; }
-    const who=$('#toVal').textContent; hideHelper(); clearStall();
-    view.innerHTML=`<div class="top"><h3>Проверьте перевод</h3></div>
-      <div class="block"><div class="row"><span>Кому</span><b>${who}</b></div><div class="row"><span>Сумма</span><b class="sum" style="font-size:24px">${rub(+sum)}</b></div><div class="row"><span>Комиссия</span><b>0 ₽</b></div></div>
+    if(st.step<2){ toast(PP,'Сначала выберите получателя и сумму'); return; }
+    const who=ph.q('#toVal').textContent; hideHelper(); clearStall(); PP.current='pTransferCheck';
+    ph.view.innerHTML=`<div class="top"><h3>Проверьте перевод</h3></div>
+      <div class="block"><div class="row"><span>Кому</span><b>${who}</b></div><div class="row"><span>Сумма</span><b class="sum" style="font-size:23px">${rub(+sum)}</b></div><div class="row"><span>Комиссия</span><b>0 ₽</b></div></div>
       <div class="ok-line">${ic('check',18,2.2)}Получатель есть среди ваших близких. Новых получателей помощник не добавляет.</div>
       <button class="btn main hint" onclick="go('pBio','grand')">${ic('finger',22)}Подтвердить отпечатком</button>`;
     helper('Проверьте, кому и сколько. Если всё верно, приложите палец.', [['Всё верно', ()=>go('pBio','grand'), true]]);
   };
   function armStall(){
     clearStall();
-    S.stallTimer=setTimeout(()=>{ if(st.guided) return;
+    S.stallTimer=setTimeout(()=>{ if(st.guided || PP.current!=='pTransfer') return;
       helper('Похоже, вы задумались. Подсказать, что делать дальше?', [['Подскажите', ()=>{ st.guided=true; guide(); }, true], ['Справлюсь сама', hideHelper]]);
     },4000);
   }
@@ -364,13 +505,13 @@ pTransfer(){
   }
   armStall();
 },
-pDeposit(fromVoice){
-  view.innerHTML = `
+pDeposit(ph, fromVoice){
+  ph.view.innerHTML = `
     <div class="top">${backBtn('pAll')}<h3>Вклад</h3></div>
     <div class="block">
       <div class="muted">Вы кладёте</div><div class="sum">300 000 ₽</div>
-      <div class="seg" id="depTerm"><button data-m="3">3 месяца</button><button class="on" data-m="6">6 месяцев</button><button data-m="12">1 год</button></div>
-      <div class="profit"><div class="muted" id="depM">Через 6 месяцев вернётся</div>
+      <div class="seg" id="depTerm" role="group" aria-label="Срок вклада"><button data-m="3">3 месяца</button><button class="on" data-m="6">6 месяцев</button><button data-m="12">1 год</button></div>
+      <div class="profit" aria-live="polite"><div class="muted" id="depM">Через 6 месяцев вернётся</div>
         <div class="sum" id="depOut" style="color:var(--accent-dark)">316 500 ₽</div>
         <div style="font-size:17px" id="depPlus">Ваш доход 16 500 ₽</div></div>
       <div class="note" style="margin:10px 0 0">Забрать деньги можно раньше, проценты за прошедшие месяцы останутся. Подписки подключать не нужно.</div>
@@ -378,23 +519,23 @@ pDeposit(fromVoice){
     <button class="btn main" id="depGo">Открыть вклад</button>
     <button class="btn plain" onclick="helper('Ставка для вас одна: 11 процентов годовых. Через 6 месяцев вернётся 316 500 рублей. Забрать деньги можно раньше.')">Объясните ещё раз</button>
     <div class="note center">Ставка 11% годовых условная, для примера</div>`;
-  const calc=m=>{ const inc=Math.round(300000*0.11*m/12/100)*100; $('#depM').textContent='Через '+(m===12?'1 год':m===3?'3 месяца':'6 месяцев')+' вернётся'; $('#depOut').textContent=rub(300000+inc); $('#depPlus').textContent='Ваш доход '+rub(inc); };
-  document.querySelectorAll('#depTerm button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#depTerm button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); calc(+b.dataset.m); });
-  $('#depGo').onclick=()=>{ hideHelper();
-    view.innerHTML=`<div class="center" style="padding-top:70px"><div style="font-size:20px;font-weight:700">Приложите палец</div><div class="bigicon fp">${ic('finger',48,1.6)}</div></div>`;
-    setTimeout(()=>{ view.scrollTop=0;
-      view.innerHTML=`<div class="center"><div class="bigicon done">${ic('check',44,2.4)}</div><h3>Вклад открыт</h3><div class="muted" style="margin:8px 0 18px">300 000 ₽ на 6 месяцев</div></div>
+  const calc=m=>{ const inc=Math.round(300000*0.11*m/12/100)*100; ph.q('#depM').textContent='Через '+(m===12?'1 год':m===3?'3 месяца':'6 месяцев')+' вернётся'; ph.q('#depOut').textContent=rub(300000+inc); ph.q('#depPlus').textContent='Ваш доход '+rub(inc); };
+  ph.view.querySelectorAll('#depTerm button').forEach(b=>b.onclick=()=>{ ph.view.querySelectorAll('#depTerm button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); calc(+b.dataset.m); });
+  ph.q('#depGo').onclick=()=>{ hideHelper(); PP.current='pDepositBio';
+    ph.view.innerHTML=`<div class="center" style="padding-top:64px"><div style="font-size:20px;font-weight:700">Приложите палец</div><div class="bigicon fp">${ic('finger',46,1.6)}</div></div>`;
+    setTimeout(()=>{ if(PP.current!=='pDepositBio') return; PP.current='pDepositDone'; ph.view.scrollTop=0;
+      ph.view.innerHTML=`<div class="center"><div class="bigicon done">${ic('check',42,2.4)}</div><h3>Вклад открыт</h3><div class="muted" style="margin:8px 0 18px">300 000 ₽ на 6 месяцев</div></div>
         <div class="block"><div style="font-size:19px;font-weight:700">Сохранить как дело?</div><div class="muted" style="margin:6px 0 2px">В следующий раз скажете «продли вклад», и я всё подготовлю.</div>
         <button class="btn main" onclick="saveScenario()">Сохранить</button>
-        <button class="btn plain" onclick="askChild()">Попросить Ольгу настроить</button>
+        <button class="btn plain" id="askBtn" onclick="askChild()">Попросить Ольгу настроить</button>
         <button class="btn link" onclick="go('pHome')">Не нужно</button></div>`;
       say('Вклад открыт. Сохранить это как дело, чтобы в следующий раз сделать голосом?'); },1500); };
-  if(fromVoice) setTimeout(()=>helper('Такого дела у вас пока нет, проведу по шагам. Здесь видно, сколько кладёте и сколько вернётся. Выберите срок и нажмите «Открыть вклад».'),300);
+  if(fromVoice) setTimeout(()=>{ if(PP.current==='pDeposit') helper('Такого дела у вас пока нет, проведу по шагам. Здесь видно, сколько кладёте и сколько вернётся. Выберите срок и нажмите «Открыть вклад».'); },300);
 },
-pHandoff(){
-  view.innerHTML = `
+pHandoff(ph){
+  ph.view.innerHTML = `
     <div class="top">${backBtn('pHome')}<h3>Сотрудник банка</h3></div>
-    <div class="block list"><div class="it" style="cursor:default"><span class="ic">${ic('agent',20)}</span><div><b>Анна</b><div class="muted" style="font-size:14px">подключается к разговору</div></div></div></div>
+    <div class="block list"><div class="it"><span class="ic">${ic('agent',20)}</span><div><b>Анна</b><div class="muted" style="font-size:14px">подключается к разговору</div></div></div></div>
     <div class="block"><div class="muted" style="margin-bottom:4px">Анна уже видит:</div>
       <div class="row"><span>Операция</span><b>Платёж за интернет</b></div>
       <div class="row"><span>Шаг</span><b>поиск организации</b></div>
@@ -403,52 +544,53 @@ pHandoff(){
     <button class="btn plain" onclick="go('pHome')">Завершить</button>`;
 },
 
-/* ===== child ===== */
-cHome(){
-  const req=S.requests.length?`<div class="block" style="border:1.5px solid var(--hint)"><div class="muted" style="font-size:14px">Мама просит</div><div style="font-weight:700;margin:4px 0 2px">Настроить дело «${S.requests[0]}»</div><button class="btn main" style="font-size:16px;padding:13px" onclick="go('cCreate','deposit')">Настроить</button></div>`:'';
-  view.innerHTML = `
+/* ===== daughter ===== */
+cHome(ph){
+  const req=S.requests.length?`<div class="block" style="border:1.5px solid var(--hint)"><div class="muted" style="font-size:14px">Мама просит</div><div style="font-weight:700;margin:4px 0 2px">Настроить дело «${S.requests[0]}»</div><button class="btn main" id="reqBtn" style="font-size:16px;padding:13px" onclick="go('cCreate','deposit')">Настроить</button></div>`:'';
+  ph.view.innerHTML = `
     <div class="top"><h3>Близкие</h3></div>
-    <div class="block list"><div class="it" style="cursor:default"><span class="ic">${ic('woman',20)}</span><div><b>Мама, Галина Петровна</b><div class="muted" style="font-size:14px">Забота о близких подключена</div></div></div></div>
+    <div class="block list"><div class="it"><span class="ic">${ic('woman',20)}</span><div><b>Мама, Галина Петровна</b><div class="muted" style="font-size:14px">Забота о близких подключена</div></div></div></div>
     <div class="note" style="margin-top:0">Вы видите только мамины дела и уведомления, что операция прошла. Остатки, суммы и история вам не видны.</div>
     ${req}
-    <div class="section"><b>Дела мамы</b><small>${S.scenarios.length}</small></div>
-    <div class="block list">${S.scenarios.map(s=>`<div class="it" style="font-size:16px;cursor:default"><span class="ic">${ic(s.icon,20)}</span><div>${s.nm}<div class="muted" style="font-size:13px">«${s.phrase}», ${s.amount}</div></div></div>`).join('')}
-      ${S.pending?`<div class="it" style="font-size:16px;cursor:default"><span class="ic">${ic(S.pending.icon,20)}</span><div>${S.pending.nm}<div class="muted" style="font-size:13px">ждёт, пока мама разрешит</div></div></div>`:''}</div>
-    <button class="btn main" style="font-size:16px;padding:14px" onclick="go('cCreate')">${ic('plus',20,2)}Создать дело</button>
     <div class="section"><b>Уведомления</b></div>
-    <div class="block list">${S.feed.map(f=>`<div class="it" style="font-size:15px;cursor:default"><span class="ic">${ic('check',18,2.2)}</span><div>${f.tx}<div class="muted" style="font-size:12px">${f.t}</div></div></div>`).join('')}</div>
+    <div class="block list">${S.feed.map(f=>`<div class="it" style="font-size:15px"><span class="ic">${ic('check',18,2.2)}</span><div>${f.tx}<div class="muted" style="font-size:12px">${f.t}</div></div></div>`).join('')}</div>
+    <div class="section"><b>Дела мамы</b><small>${S.scenarios.length}</small></div>
+    <div class="block list">${S.scenarios.map(s=>`<div class="it" style="font-size:16px"><span class="ic">${ic(s.icon,20)}</span><div>${s.nm}<div class="muted" style="font-size:13px">«${s.phrase}», ${s.amount}</div></div></div>`).join('')}
+      ${S.pending?`<div class="it" style="font-size:16px"><span class="ic">${ic(S.pending.icon,20)}</span><div>${S.pending.nm}<div class="muted" style="font-size:13px">ждёт, пока мама разрешит</div></div></div>`:''}</div>
+    <button class="btn main" style="font-size:16px;padding:14px" onclick="go('cCreate')">${ic('plus',20,2)}Создать дело</button>
     <button class="btn plain" style="font-size:16px" onclick="go('cPlan')">Подписка «Забота о близких»</button>`;
 },
-cCreate(preset){
+cCreate(ph, preset){
   const dep=preset==='deposit';
-  view.innerHTML = `
+  ph.view.innerHTML = `
     <div class="top">${backBtn('cHome')}<h3 style="font-size:21px">Новое дело для мамы</h3></div>
-    <div class="label">Что сделать</div>
-    <div class="seg" id="cType"><button data-t="zhku" class="${dep?'':'on'}">Платёж</button><button data-t="transfer">Перевод</button><button data-t="deposit" class="${dep?'on':''}">Вклад</button></div>
-    <div class="label">Получатель</div>
+    <div class="label" id="lt">Что сделать</div>
+    <div class="seg" id="cType" role="group" aria-labelledby="lt"><button data-t="zhku" class="${dep?'':'on'}">Платёж</button><button data-t="transfer">Перевод</button><button data-t="deposit" class="${dep?'on':''}">Вклад</button></div>
+    <label class="label" for="cTo">Получатель</label>
     <input class="inp" id="cTo" value="${dep?'Вклад «Пенсионный»':'Интернет «Домолинк»'}">
-    <div class="label" style="margin-top:14px">Сумма</div>
-    <div class="seg"><button class="on">По счёту</button><button>Одна и та же</button></div>
-    <div class="label">Что мама скажет</div>
+    <div class="label" style="margin-top:14px" id="la">Сумма</div>
+    <div class="seg" role="group" aria-labelledby="la"><button class="on">По счёту</button><button>Одна и та же</button></div>
+    <label class="label" for="cPh">Что мама скажет</label>
     <input class="inp" id="cPh" value="${dep?'продли вклад':'оплати интернет'}">
-    <div class="label" style="margin-top:14px">Не больше</div>
-    <div class="seg"><button class="on">5 000 ₽</button><button>10 000 ₽</button><button>без лимита</button></div>
+    <div class="label" style="margin-top:14px" id="ll">Не больше</div>
+    <div class="seg" role="group" aria-labelledby="ll"><button class="on">5 000 ₽</button><button>10 000 ₽</button><button>без лимита</button></div>
     <div class="note">Дело заработает, когда мама разрешит его у себя. Провести операцию сможет только она, а нового получателя голосом не добавить.</div>
     <button class="btn main" id="cSend">Отправить маме</button>`;
-  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ g.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }));
-  $('#cSend').onclick=()=>{
-    const ph=$('#cPh').value.trim()||'оплати интернет', t=document.querySelector('#cType .on').dataset.t;
-    S.pending={id:t==='deposit'?'dep':'net', icon:t==='deposit'?'coins':'globe', nm:t==='deposit'?'Продлить вклад':'Оплатить интернет', phrase:ph, type:t==='deposit'?'deposit':'zhku', to:$('#cTo').value, acc:'•••• 9031', amount:'по счёту', sum:650};
-    S.requests=[]; toast('Отправлено маме. Дело заработает, когда она его разрешит.'); go('cHome');
-    setTimeout(()=>toast('Переключитесь на «Мама, 71 год», чтобы разрешить дело',3200),2900);
+  ph.view.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ g.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }));
+  ph.q('#cSend').onclick=()=>{
+    const phr=ph.q('#cPh').value.trim()||'оплати интернет', t=ph.q('#cType .on').dataset.t;
+    S.pending={id:t==='deposit'?'dep':'net', icon:t==='deposit'?'coins':'globe', nm:t==='deposit'?'Продлить вклад':'Оплатить интернет', phrase:phr, type:t==='deposit'?'deposit':'zhku', to:ph.q('#cTo').value, acc:'•••• 9031', amount:'по счёту', sum:650};
+    S.requests=[]; go('cHome'); toast(PC,'Отправлено маме. Дело заработает, когда она его разрешит.');
+    setTimeout(()=>notifyParent('Ольга добавила дело «'+S.pending.nm+'». Разрешить?'), 700);
   };
 },
-cPlan(){
-  view.innerHTML = `
+cPlan(ph){
+  ph.view.innerHTML = `
     <div class="top">${backBtn('cHome')}<h3 style="font-size:21px">Забота о близких</h3></div>
     <div class="block"><span class="sum">129 ₽</span> <span class="muted">в месяц, или в составе СберПрайм</span></div>
     <div class="block"><table class="cmp">
-      <tr><th></th><th>Бесплатно</th><th>С подпиской</th></tr>
+      <caption class="sr">Что входит бесплатно и в подписку</caption>
+      <tr><th scope="col">Возможность</th><th scope="col">Бесплатно</th><th scope="col">С подпиской</th></tr>
       <tr><td>Подсказки в любой операции</td><td>да</td><td>да</td></tr>
       <tr><td>Голосовые команды</td><td>да</td><td>да</td></tr>
       <tr><td>Сотрудник видит, на каком вы шаге</td><td>да</td><td>да</td></tr>
@@ -458,7 +600,7 @@ cPlan(){
       <tr><td>Напоминания про ЖКУ и окончание вклада</td><td>нет</td><td>да</td></tr>
     </table></div>
     <div class="note">Платит ребёнок. Остатки, суммы и история мамы не видны ни с подпиской, ни без неё. Мама может отключить доступ в любой момент.</div>
-    <button class="btn main" onclick="toast('Подписка оформлена (демонстрация)')">Подключить</button>`;
+    <button class="btn main" onclick="toast(PC,'Подписка оформлена (демонстрация)')">Подключить</button>`;
 },
 };
 
@@ -469,9 +611,12 @@ function sayConfirm(id){
   helper(t, [['Всё верно', ()=>go('pBio',s.id), true], ['Ещё раз', ()=>sayConfirm(id)]]);
 }
 function runScenario(id){ if(id==='dep'){ go('pDeposit',true); return; } go('pConfirm',id); }
-function approve(yes){ if(yes&&S.pending){ S.scenarios.push(S.pending); toast('Дело «'+S.pending.nm+'» добавлено'); say('Готово. Теперь можно сказать: '+S.pending.phrase); } S.pending=null; go('pHome'); }
-function saveScenario(){ S.scenarios.push({id:'dep',icon:'coins',nm:'Продлить вклад',phrase:'продли вклад',type:'deposit',to:'Вклад «Пенсионный»',amount:'300 000 ₽',sum:300000}); toast('Дело «Продлить вклад» сохранено'); go('pHome'); }
-function askChild(){ S.requests=['Вклад']; S.feed.unshift({t:'Сегодня', tx:'Мама просит настроить дело «Вклад»'}); toast('Ольге отправлена просьба'); go('pHome'); }
+function approve(yes){
+  if(yes&&S.pending){ const nm=S.pending.nm; S.scenarios.push(S.pending); S.pending=null; go('pHome'); toast(PP,'Дело «'+nm+'» добавлено'); say('Готово. Теперь это дело можно запустить голосом.'); notifyChild('Мама разрешила дело «'+nm+'»'); return; }
+  S.pending=null; go('pHome'); if(PC.current==='cHome') go('cHome');
+}
+function saveScenario(){ S.scenarios.push({id:'dep',icon:'coins',nm:'Продлить вклад',phrase:'продли вклад',type:'deposit',to:'Вклад «Пенсионный»',amount:'300 000 ₽',sum:300000}); go('pHome'); toast(PP,'Дело «Продлить вклад» сохранено'); if(PC.current==='cHome') go('cHome'); }
+function askChild(){ S.requests=['Вклад']; go('pHome'); toast(PP,'Ольге отправлена просьба'); notifyChild('Мама просит настроить дело «Вклад»'); }
 
 /* ---------- voice ---------- */
 const INTENTS=[
@@ -483,7 +628,7 @@ const INTENTS=[
   {re:/перевод|перевести|отправить деньги/i, act:()=>go('pTransfer')},
 ];
 function handleUtterance(text){
-  $('#heard').textContent='«'+text+'»';
+  const h=PP.q('.heard'); if(h) h.textContent='«'+text+'»';
   setTimeout(()=>{ const it=INTENTS.find(i=>i.re.test(text)); if(it){ S.misunderstand=0; it.act(); } else notUnderstood(); },700);
 }
 function notUnderstood(){
@@ -493,44 +638,139 @@ function notUnderstood(){
 }
 function openListen(){
   hideHelper();
-  const sh=$('#ovSheet');
-  sh.innerHTML=`<div class="mic">${ic('mic',34,1.8)}</div><div class="muted">Слушаю</div><div class="heard" id="heard"></div>
-    <div class="muted" style="font-size:13px">Выберите фразу или включите микрофон в настройках слева</div>
+  PP.sheet.innerHTML=`<div class="mic">${ic('mic',32,1.8)}</div><div class="muted">Слушаю</div><div class="heard"></div>
+    <div class="muted" style="font-size:13px">Выберите фразу или включите микрофон в настройках</div>
     <div class="chips"><button class="chip">Оплати квартиру</button><button class="chip">Переведи внуку</button><button class="chip">Хочу открыть вклад</button><button class="chip">Заплатить за этот вайфай</button></div>
-    <button class="btn link" id="ovClose">Отмена</button>`;
-  $('#ov').classList.add('show');
-  sh.querySelectorAll('.chip').forEach(c=>c.onclick=()=>handleUtterance(c.textContent));
-  $('#ovClose').onclick=()=>$('#ov').classList.remove('show');
-  if(S.realMic){
+    <button class="btn link ovclose">Отмена</button>`;
+  PP.ov.classList.add('show');
+  PP.sheet.querySelectorAll('.chip').forEach(c=>c.onclick=()=>handleUtterance(c.textContent));
+  PP.sheet.querySelector('.ovclose').onclick=()=>PP.ov.classList.remove('show');
+  if(!T.on) setTimeout(()=>{ const c=PP.sheet.querySelector('.chip'); if(c) c.focus({preventScroll:true}); },50);
+  if(S.realMic && !T.on){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){ toast('Этот браузер не распознаёт речь, выберите фразу'); return; }
+    if(!SR){ toast(PP,'Этот браузер не распознаёт речь, выберите фразу'); return; }
     const r=new SR(); r.lang='ru-RU'; r.interimResults=true;
-    r.onresult=e=>{ const t=[...e.results].map(x=>x[0].transcript).join(' '); $('#heard').textContent='«'+t+'»'; if(e.results[e.results.length-1].isFinal) handleUtterance(t); };
-    r.onerror=()=>toast('Микрофон недоступен, выберите фразу');
+    r.onresult=e=>{ const t=[...e.results].map(x=>x[0].transcript).join(' '); PP.q('.heard').textContent='«'+t+'»'; if(e.results[e.results.length-1].isFinal) handleUtterance(t); };
+    r.onerror=()=>toast(PP,'Микрофон недоступен, выберите фразу');
     try{ r.start(); }catch(e){}
   }
 }
-$('#micBtn').onclick=openListen;
 
-/* ---------- panel ---------- */
-function setRole(role){ S.role=role; document.querySelectorAll('#roleSeg button').forEach(b=>b.classList.toggle('on',b.dataset.role===role)); go(role==='parent'?'pHome':'cHome'); }
-document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+/* ---------- mobile tabs & panel ---------- */
+const mq = window.matchMedia('(max-width:780px)');
+function setActive(who){
+  document.querySelectorAll('.device').forEach(d=>d.classList.toggle('active', d.dataset.who===who));
+  $('#tabParent').setAttribute('aria-selected', who==='parent'); $('#tabChild').setAttribute('aria-selected', who==='child');
+  $(who==='parent'?'#dotParent':'#dotChild').classList.remove('on');
+}
+function markTab(who){
+  if(!mq.matches) return;
+  const activeWho = document.querySelector('.device.active').dataset.who;
+  if(activeWho!==who) $(who==='parent'?'#dotParent':'#dotChild').classList.add('on');
+}
+document.querySelectorAll('.mbar .tabs button').forEach(b=>b.onclick=()=>setActive(b.dataset.who));
+function openPanel(open){ $('#panel').classList.toggle('open',open); $('#menuBtn').setAttribute('aria-expanded',open); if(open) $('#closePanel').focus(); }
+$('#menuBtn').onclick=()=>openPanel(true);
+$('#closePanel').onclick=()=>openPanel(false);
+
+/* ---------- step-by-step buttons ---------- */
 document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{
-  const d=b.dataset.demo;
-  const voice=phrase=>{ setRole('parent'); setTimeout(()=>{ openListen(); setTimeout(()=>handleUtterance(phrase),900); },200); };
+  const d=b.dataset.demo; openPanel(false); stopTour(true);
+  const voice=phrase=>{ setActive('parent'); go('pHome'); setTimeout(()=>{ openListen(); setTimeout(()=>handleUtterance(phrase),900); },200); };
   if(d==='voice') voice('Оплати квартиру');
-  if(d==='stall'){ setRole('parent'); go('pTransfer'); }
+  if(d==='stall'){ setActive('parent'); go('pTransfer'); }
   if(d==='new') voice('Хочу открыть вклад');
   if(d==='handoff'){ S.misunderstand=1; voice('Заплатить за этот вайфай'); }
-  if(d==='child'){ setRole('child'); go('cCreate'); }
-  if(d==='plan'){ setRole('child'); go('cPlan'); }
+  if(d==='child'){ setActive('child'); go('cCreate'); }
+  if(d==='plan'){ setActive('child'); go('cPlan'); }
 });
+
+/* ---------- presentation mode ---------- */
+const T = { on:false, paused:false, skip:false, stop:false, run:0 };
+async function wait(ms, run){ let t=0; while(t<ms){ if(T.stop || run!==T.run) throw 'stop'; if(T.skip){ T.skip=false; throw 'skip'; } if(!T.paused) t+=100; await sleep(100); } }
+const STEPS = [
+  { who:'both', text:'Слева телефон мамы, Галины Петровны, справа телефон её дочери Ольги. Ольга заранее настроила маме три частых дела.',
+    run: async w=>{ S=freshState(); go('pHome'); go('cHome'); await w(4500); } },
+  { who:'parent', text:'Мама нажимает «Скажите, что сделать» и говорит: «Оплати квартиру».',
+    run: async w=>{ go('pHome'); await w(900); openListen(); await w(1500); handleUtterance('Оплати квартиру'); await w(1300); } },
+  { who:'parent', text:'Помощник сам заполнил платёж по делу и медленно зачитал его. Мама подтверждает отпечатком: голосом деньги не списать.',
+    run: async w=>{ if(PP.current!=='pConfirm') go('pConfirm','flat'); await w(5200); go('pBio','flat'); await w(2600); } },
+  { who:'child', text:'Ольге сразу приходит уведомление «Мама: квартплата оплачена». Суммы и остатка в нём нет.',
+    run: async w=>{ await w(4800); } },
+  { who:'parent', text:'Теперь мама открыла обычный перевод и задумалась. Через 4 секунды помощник сам предлагает помочь.',
+    run: async w=>{ go('pTransfer'); await w(5000); const b=PP.hacts.querySelector('.p'); if(b) b.click(); await w(1600); } },
+  { who:'parent', text:'Помощник по очереди обводит жёлтым поле «Кому», затем «Сумма» и кнопку. Последнее слово всегда за человеком.',
+    run: async w=>{ if(PP.current!=='pTransfer') return; const c=async(sel,ms)=>{ await w(ms); const e=PP.view.querySelector(sel); if(e) e.click(); };
+      await c('#fTo',600); await c('#pick .it',900); await c('#fSum',1600); for(const k of ['1','5','0','0','OK']) await c(`#pick button[data-k="${k}"]`,300); await c('#goBtn',2600); await w(2600); } },
+  { who:'parent', text:'Для вклада готового дела нет. Помощник ведёт по шагам и показывает одной строкой, сколько вернётся.',
+    run: async w=>{ go('pHome'); await w(600); openListen(); await w(1200); handleUtterance('Хочу открыть вклад'); await w(6200); const b=PP.q('#depGo'); if(b) b.click(); await w(2400); } },
+  { who:'parent', text:'После операции помощник предлагает сохранить её как дело. Мама просит Ольгу настроить его.',
+    run: async w=>{ await w(1800); const b=PP.q('#askBtn'); if(b) b.click(); else askChild(); await w(1600); } },
+  { who:'child', text:'Ольга получает просьбу и настраивает дело: что сделать, получатель, фраза, лимит.',
+    run: async w=>{ if(!S.requests.length) S.requests=['Вклад']; go('cHome'); await w(1800); go('cCreate','deposit'); await w(3600); const b=PC.q('#cSend'); if(b) b.click(); await w(1500); } },
+  { who:'parent', text:'У мамы появляется кнопка «Разрешить». Без её согласия дело не заработает.',
+    run: async w=>{ await w(3200); if(S.pending) approve(true); await w(3000); } },
+  { who:'parent', text:'Если помощник дважды не понял, он зовёт сотрудника. Тот сразу видит операцию, шаг и слова клиента.',
+    run: async w=>{ S.misunderstand=1; go('pHome'); await w(600); openListen(); await w(1200); handleUtterance('Заплатить за этот вайфай'); await w(3600); const b=PP.hacts.querySelector('.p'); if(b) b.click(); await w(4200); } },
+  { who:'child', text:'Базовая помощь бесплатна. Персонализацию для семьи оплачивает ребёнок: 129 ₽ в месяц или в составе СберПрайм.',
+    run: async w=>{ go('cPlan'); await w(6500); } },
+];
+function focusDevice(who){
+  document.querySelectorAll('.device').forEach(d=>d.classList.toggle('focus', T.on && who!=='both' && d.dataset.who===who));
+  if(mq.matches && who!=='both') setActive(who);
+}
+async function startTour(){
+  stopTour(true); openPanel(false);
+  const run = ++T.run;
+  Object.assign(T,{on:true,paused:false,skip:false,stop:false});
+  document.body.classList.add('touring'); $('#tour').classList.add('show'); $('#tourPause').textContent='Пауза'; $('#tourNext').textContent='Дальше';
+  const w = ms => wait(ms, run);
+  for(let i=0; i<STEPS.length; i++){
+    const st=STEPS[i];
+    $('#tourStep').textContent=`${i+1} из ${STEPS.length}`; $('#tourText').textContent=st.text; focusDevice(st.who);
+    try{ await st.run(w); }catch(e){ if(e==='stop') return; }
+  }
+  if(run!==T.run) return;
+  $('#tourStep').textContent='Готово'; $('#tourText').textContent='Показ закончен. Сценарии можно пройти вручную.';
+  $('#tourNext').textContent='Сначала'; T.on=false; focusDevice('both');
+}
+function stopTour(silent){
+  T.stop=true; T.on=false; document.body.classList.remove('touring'); $('#tour').classList.remove('show');
+  document.querySelectorAll('.device').forEach(d=>d.classList.remove('focus'));
+  if(!silent) hideHelper();
+}
+$('#tourBtn').innerHTML = ic('play',16,2) + 'Показ для защиты';
+$('#tourBtn').onclick=startTour;
+$('#tourPause').onclick=()=>{ T.paused=!T.paused; $('#tourPause').textContent=T.paused?'Продолжить':'Пауза'; if(T.paused && 'speechSynthesis' in window) speechSynthesis.cancel(); };
+$('#tourNext').onclick=()=>{ if(!T.on){ startTour(); return; } T.paused=false; $('#tourPause').textContent='Пауза'; T.skip=true; };
+$('#tourStop').onclick=()=>stopTour(false);
+
+/* ---------- settings ---------- */
+document.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{
+  document.documentElement.style.setProperty('--z', b.dataset.z);
+  document.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+});
+$('#hcSw').onchange=e=>document.body.classList.toggle('hc', e.target.checked);
 $('#ttsSw').onchange=e=>{ S.tts=e.target.checked; if(!S.tts&&'speechSynthesis' in window) speechSynthesis.cancel(); };
 $('#micSw').onchange=e=>{ S.realMic=e.target.checked; };
-function tick(){ const d=new Date(); $('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  const t=e.target;
+  if((e.key==='Enter'||e.key===' ') && t.getAttribute && t.getAttribute('role')==='button' && t.tagName!=='BUTTON'){ e.preventDefault(); t.click(); }
+  if(e.key==='Escape'){
+    if($('#panel').classList.contains('open')) openPanel(false);
+    else if(PP.ov.classList.contains('show')) PP.ov.classList.remove('show');
+    else if(PP.helper.classList.contains('show')) hideHelper();
+    else if(T.on) stopTour(false);
+  }
+});
+
+function tick(){ document.querySelectorAll('.clk').forEach(c=>c.textContent=nowHM()); }
 tick(); setInterval(tick,30000);
 if('speechSynthesis' in window) speechSynthesis.getVoices();
-go('pHome');
+go('pHome'); go('cHome');
+if(new URLSearchParams(location.search).has('tour')) setTimeout(startTour, 600);
 </script>
 </body>
 </html>
